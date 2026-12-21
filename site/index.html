@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sun Sovisal Portfolio</title>
+  <meta name="description"
+    content="Sun Sovisal: Computer Science student at ITC building full-stack mobile and web apps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* VOICE  occasion, but calm: a personal site that has to read as professional first
+   IDEA   a clean 8-bit game: the hero is a level, projects are stages, certificates are achievements
+   PICTURE a wide pixel scene (desk, monitor with live code, the developer, a plant) plus a pixel drawing per project
+   COLOUR white ground, ink navy, periwinkle sky band, coral accent, butter highlight; no neon
+   TYPE   Pixelify Sans for headings, nav and buttons + IBM Plex Sans for reading
+   LAYOUT title across the top, scene full-bleed beneath it; sections stack, two columns from 900px */
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #14162a);
+      --card: light-dark(#ffffff, #1b1e37);
+      --ink: light-dark(#23233a, #eceefe);
+      --mute: light-dark(#585b70, #a9adc6);
+      --sky: light-dark(#e4eaff, #1e2346);
+      --b: light-dark(#5b7cfa, #8099ff);
+      --c: light-dark(#ff8566, #ff9a80);
+      --y: #ffd76a;
+      --g: light-dark(#2f9e65, #57c58a);
+      --px: #23233a;
+      --scr: #30355a;
+      --w: #ffffff;
+      --skin: #f1c19c;
+      --wd: #c98b5a;
+      --fl: light-dark(#c9d4ff, #2a3060);
+      --fl2: light-dark(#b6c4ff, #323a72);
+      --cl: light-dark(#ffffff, #2c3264);
+      --n: #2d3150;
+      --line: light-dark(#d9def0, #2e3356)
+    }
+
+    :root[data-theme=light] {
+      color-scheme: light
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 "IBM Plex Sans", system-ui, sans-serif;
+      overflow-x: clip
+    }
+
+    h1,
+    h2,
+    h3,
+    .pix {
+      font-family: "Pixelify Sans", "IBM Plex Sans", monospace;
+      letter-spacing: 0;
+      line-height: 1.05;
+      margin: 0
+    }
+
+    a {
+      color: inherit
+    }
+
+    img,
+    svg {
+      max-width: 100%
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: max(5vw, 16px)
+    }
+
+    .band {
+      padding-block: clamp(44px, 6vw, 88px)
+    }
+
+    svg.sp {
+      shape-rendering: crispEdges;
+      display: block
+    }
+
+    .px {
+      background: var(--card);
+      border: 0;
+      box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 7px 7px 0 0 var(--line)
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+      border-bottom: 3px solid var(--ink)
+    }
+
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      flex-wrap: wrap
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 700
+    }
+
+    .logo .avatar {
+      box-sizing: content-box;
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border: 2px solid var(--ink);
+      background: #c9d4ff
+    }
+
+    .photo {
+      display: block;
+      object-fit: cover;
+      object-position: 50% 12%;
+      background: #fff
+    }
+
+    .links {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap
+    }
+
+    .links a {
+      font-family: "Pixelify Sans", monospace;
+      font-size: 18px;
+      text-decoration: none;
+      padding: 10px 12px 10px 22px;
+      position: relative;
+      min-height: 44px;
+      display: flex;
+      align-items: center
+    }
+
+    .links a::before {
+      content: "▶";
+      position: absolute;
+      left: 6px;
+      font-size: 11px;
+      opacity: 0;
+      color: var(--c)
+    }
+
+    .links a:hover::before,
+    .links a:focus-visible::before,
+    .links a.on::before {
+      opacity: 1
+    }
+
+    .links a.on {
+      color: var(--b)
+    }
+
+    .theme {
+      width: 44px;
+      height: 44px;
+      margin-left: 8px;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 0 var(--ink)
+    }
+
+    .theme svg {
+      width: 22px;
+      height: 22px
+    }
+
+    .theme:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 0 var(--ink)
+    }
+
+    .theme:focus-visible {
+      outline: 3px dashed var(--c);
+      outline-offset: 4px
+    }
+
+    .hero {
+      background: var(--sky);
+      border-bottom: 3px solid var(--ink)
+    }
+
+    .hero .wrap {
+      padding-top: clamp(40px, 6vw, 76px);
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 1fr)
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 84px);
+      font-weight: 700
+    }
+
+    .open {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 6px 14px;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      font-family: "Pixelify Sans", monospace;
+      font-size: 17px;
+      font-weight: 600
+    }
+
+    .open i {
+      width: 10px;
+      height: 10px;
+      background: var(--g);
+      flex: none
+    }
+
+    .lead {
+      font-size: clamp(19px, 2.2vw, 23px);
+      margin: 14px 0 0;
+      max-width: 34ch;
+      font-weight: 500
+    }
+
+    .hero p.sub {
+      color: var(--mute);
+      max-width: 60ch;
+      margin: 14px 0 0;
+      font-size: 17px
+    }
+
+    .btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 26px
+    }
+
+    .btn {
+      font-family: "Pixelify Sans", monospace;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 18px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--card);
+      border: 0;
+      box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 5px 5px 0 0 var(--ink);
+      transition: transform .08s, box-shadow .08s
+    }
+
+    .btn.main {
+      background: var(--b);
+      color: #fff
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 7px 7px 0 0 var(--ink)
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 1px 1px 0 0 var(--ink)
+    }
+
+    .btn:focus-visible,
+    .links a:focus-visible,
+    .logo:focus-visible {
+      outline: 3px dashed var(--c);
+      outline-offset: 4px
+    }
+
+    .scene {
+      height: clamp(200px, 30vw, 340px);
+      margin-top: 8px
+    }
+
+    .scene svg {
+      width: 100%;
+      height: 100%
+    }
+
+    .cur {
+      animation: blink 1s steps(1) infinite
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .cur {
+        animation: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+
+      .btn {
+        transition: none
+      }
+    }
+
+    /* time of day in Phnom Penh: data-tod on .hero is dawn, day, dusk or night */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      color: var(--ink)
+    }
+
+    .hero[data-tod=dawn] {
+      --sky: light-dark(#ffe9dc, #2a2445);
+      --cl: light-dark(#fff6f0, #3a3258)
+    }
+
+    .hero[data-tod=dusk] {
+      --sky: light-dark(#ffd6c2, #352646);
+      --cl: light-dark(#ffeee6, #47335a)
+    }
+
+    .hero[data-tod=night] {
+      color-scheme: dark
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 3px;
+      z-index: -1;
+      opacity: 0;
+      background: transparent;
+      box-shadow: 8vw 40px #fff, 21vw 110px #ffd76a, 33vw 24px #fff, 47vw 70px #fff, 58vw 18px #ffd76a, 66vw 130px #fff, 74vw 52px #fff, 83vw 96px #ffd76a, 91vw 30px #fff, 96vw 150px #fff, 14vw 180px #fff, 52vw 160px #fff, 78vw 200px #fff, 40vw 210px #ffd76a, 4vw 250px #fff, 62vw 240px #fff
+    }
+
+    .hero[data-tod=night]::before {
+      opacity: .8
+    }
+
+    .orb {
+      position: absolute;
+      z-index: -1;
+      top: clamp(18px, 4vw, 44px);
+      right: max(5vw, 16px);
+      width: clamp(32px, 4vw, 52px);
+      height: auto;
+      aspect-ratio: 1
+    }
+
+    .orb .moon,
+    .hero[data-tod=night] .orb .sun {
+      display: none
+    }
+
+    .hero[data-tod=night] .orb .moon {
+      display: inline
+    }
+
+    .hero[data-tod=dawn] .sun rect,
+    .hero[data-tod=dusk] .sun rect {
+      fill: var(--c)
+    }
+
+    .night {
+      display: none
+    }
+
+    .hero[data-tod=night] .night {
+      display: inline
+    }
+
+    .clock {
+      position: absolute;
+      left: max(5vw, 16px);
+      bottom: 4px;
+      font-size: 15px;
+      line-height: 1.2
+    }
+
+    /* idle life in the scene */
+    .bob {
+      animation: bob 2.4s steps(1) infinite
+    }
+
+    @keyframes bob {
+      50% {
+        transform: translateY(1px)
+      }
+    }
+
+    .lid {
+      opacity: 0;
+      animation: lid 4.5s steps(1) infinite
+    }
+
+    @keyframes lid {
+      95% {
+        opacity: 1
+      }
+    }
+
+    /* no breathing or blinking mid-stride */
+    #dev.walking .bob,
+    #dev.walking .lid {
+      animation: none
+    }
+
+    .steam {
+      opacity: 0;
+      animation: steam 3s steps(4) infinite
+    }
+
+    .steam.s2 {
+      animation-delay: -1.5s
+    }
+
+    @keyframes steam {
+      25% {
+        opacity: .7
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-4px)
+      }
+    }
+
+    .cloud {
+      animation: drift 30s steps(10) infinite alternate
+    }
+
+    @keyframes drift {
+      to {
+        transform: translateX(10px)
+      }
+    }
+
+    /* click pixel-you for a speech bubble */
+    .talk {
+      position: absolute;
+      z-index: 2;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer
+    }
+
+    .talk:focus-visible {
+      outline: 3px dashed var(--c);
+      outline-offset: 4px
+    }
+
+    .bubble {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      top: 0;
+      margin: 0;
+      width: max-content;
+      max-width: min(240px, calc(100% - 16px));
+      padding: 8px 12px;
+      background: var(--card);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 0 var(--ink);
+      font: 600 16px/1.25 "Pixelify Sans", monospace;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .15s
+    }
+
+    .bubble.show {
+      opacity: 1
+    }
+
+    .bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: var(--tx, 50%);
+      margin: 3px 0 0 -6px;
+      width: 12px;
+      height: 8px;
+      background: var(--ink);
+      clip-path: polygon(0 0, 100% 0, 50% 100%)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .bob,
+      .lid,
+      .steam,
+      .cloud {
+        animation: none
+      }
+
+      .bubble {
+        transition: none
+      }
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.6vw, 48px);
+      font-weight: 700;
+      margin-bottom: 28px
+    }
+
+    .about {
+      display: grid;
+      gap: 40px;
+      grid-template-columns: minmax(0, 1fr)
+    }
+
+    @media(min-width:900px) {
+      .about {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr)
+      }
+    }
+
+    .me {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      padding: 20px;
+      margin-bottom: 28px
+    }
+
+    .me img {
+      width: 120px;
+      height: 140px;
+      border: 3px solid var(--ink)
+    }
+
+    .me h3 {
+      font-size: 24px
+    }
+
+    .me p {
+      margin: 6px 0 0;
+      color: var(--mute)
+    }
+
+    dl {
+      margin: 0;
+      display: grid;
+      gap: 16px
+    }
+
+    dt {
+      font-family: "Pixelify Sans", monospace;
+      font-size: 18px;
+      font-weight: 600
+    }
+
+    dd {
+      margin: 2px 0 0;
+      color: var(--mute)
+    }
+
+    .lang {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 8px 16px;
+      align-items: center;
+      margin-top: 6px
+    }
+
+    .lang span {
+      color: var(--ink)
+    }
+
+    .lang small {
+      color: var(--mute);
+      font-size: 14px
+    }
+
+    .bar {
+      display: flex;
+      gap: 4px
+    }
+
+    .bar i {
+      width: 18px;
+      height: 12px;
+      background: var(--line)
+    }
+
+    .bar i.f {
+      background: var(--b)
+    }
+
+    .bio p {
+      margin: 0 0 16px;
+      max-width: 62ch;
+      font-size: 17px
+    }
+
+    .skills {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px
+    }
+
+    .skills h3 {
+      font-size: 19px;
+      margin-bottom: 8px
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .chips li {
+      font-size: 14px;
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      background: var(--card);
+      white-space: nowrap
+    }
+
+    .alt {
+      background: var(--sky);
+      border-block: 3px solid var(--ink)
+    }
+
+    .proj {
+      display: grid;
+      gap: 36px
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      margin: 3px
+    }
+
+    @media(min-width:820px) {
+      .stage {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr)
+      }
+
+      .stage.flip .art {
+        order: 2
+      }
+    }
+
+    .art {
+      background: var(--sky);
+      border-bottom: 3px solid var(--ink);
+      min-height: 240px;
+      display: flex
+    }
+
+    @media(min-width:820px) {
+      .art {
+        border-bottom: 0;
+        border-right: 3px solid var(--ink)
+      }
+
+      .stage.flip .art {
+        border-right: 0;
+        border-left: 3px solid var(--ink)
+      }
+    }
+
+    .art {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: clamp(20px, 3vw, 36px)
+    }
+
+    .shot {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 0 var(--ink);
+      background: #fff
+    }
+
+    .shot.phone {
+      width: auto;
+      max-height: 400px;
+      border-radius: 22px;
+      border-width: 4px
+    }
+
+    .shot.wide {
+      width: 100%
+    }
+
+    .art figcaption {
+      font-family: "Pixelify Sans", monospace;
+      font-size: 15px;
+      color: var(--mute)
+    }
+
+    .txt {
+      padding: clamp(20px, 3vw, 32px);
+      align-self: center
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: "Pixelify Sans", monospace;
+      font-size: 15px;
+      background: var(--y);
+      color: #23233a;
+      padding: 2px 10px;
+      margin-bottom: 12px
+    }
+
+    .avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px 10px;
+      padding: 1px 10px;
+      border: 2px solid var(--ink);
+      font-family: "Pixelify Sans", monospace;
+      font-size: 15px
+    }
+
+    .avail i {
+      width: 8px;
+      height: 8px;
+      background: var(--g);
+      flex: none
+    }
+
+    .txt h3 {
+      font-size: clamp(28px, 3.4vw, 36px)
+    }
+
+    .txt .one {
+      font-weight: 600;
+      margin: 8px 0 0;
+      font-size: 17px
+    }
+
+    .txt .role {
+      color: var(--mute);
+      margin: 4px 0 0;
+      font-size: 15px
+    }
+
+    .txt p.d {
+      margin: 14px 0 0;
+      max-width: 62ch
+    }
+
+    .txt ul.pts {
+      margin: 14px 0 0;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px
+    }
+
+    .txt ul.pts li {
+      padding-left: 22px;
+      position: relative
+    }
+
+    .txt ul.pts li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: .62em;
+      width: 8px;
+      height: 8px;
+      background: var(--c)
+    }
+
+    .txt .chips {
+      margin-top: 18px
+    }
+
+    .txt .btns {
+      margin-top: 22px
+    }
+
+    .next {
+      padding: 22px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 3px
+    }
+
+    .next svg {
+      width: 56px;
+      height: 56px;
+      flex: none
+    }
+
+    .next h3 {
+      font-size: 22px
+    }
+
+    .next p {
+      margin: 4px 0 0;
+      color: var(--mute)
+    }
+
+    .certs {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr))
+    }
+
+    .cert {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      margin: 3px
+    }
+
+    .cert svg {
+      width: 64px;
+      height: 80px
+    }
+
+    .cert h3 {
+      font-size: 22px
+    }
+
+    .cert p.by {
+      margin: 6px 0 0;
+      color: var(--mute);
+      font-size: 15px
+    }
+
+    .cert .dt {
+      font-family: "Pixelify Sans", monospace;
+      color: var(--ink)
+    }
+
+    .cert p.cd {
+      margin: 10px 0 4px;
+      font-size: 15px
+    }
+
+    .cert a {
+      font-family: "Pixelify Sans", monospace;
+      font-size: 17px;
+      color: var(--b);
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center
+    }
+
+    .contact {
+      background: var(--b);
+      color: #fff;
+      border-top: 3px solid var(--ink)
+    }
+
+    .contact .wrap {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 1fr)
+    }
+
+    @media(min-width:900px) {
+      .contact .wrap {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center
+      }
+    }
+
+    .contact h2 {
+      margin-bottom: 12px
+    }
+
+    .contact p {
+      margin: 0;
+      max-width: 46ch;
+      font-size: 17px
+    }
+
+    .mail {
+      font-family: "Pixelify Sans", monospace;
+      font-size: clamp(18px, 2.4vw, 24px);
+      overflow-wrap: anywhere;
+      color: #fff
+    }
+
+    .contact .btn {
+      color: #23233a;
+      background: #fff;
+      --ink: #23233a
+    }
+
+    .contact .btns {
+      margin-top: 18px
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      flex: none
+    }
+
+    .btn[hidden] {
+      display: none
+    }
+
+    .mailrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .icb {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #23233a;
+      background: #fff;
+      border: 0;
+      box-shadow: 0 -3px 0 0 #23233a, 0 3px 0 0 #23233a, -3px 0 0 0 #23233a, 3px 0 0 0 #23233a, 4px 4px 0 0 #23233a;
+      transition: transform .08s
+    }
+
+    .icb svg {
+      width: 20px;
+      height: 20px
+    }
+
+    .icb:hover {
+      transform: translate(-1px, -1px)
+    }
+
+    .icb:active {
+      transform: translate(2px, 2px)
+    }
+
+    .icb:focus-visible {
+      outline: 3px dashed #fff;
+      outline-offset: 5px
+    }
+
+    .tip {
+      font-family: "Pixelify Sans", monospace;
+      font-size: 16px;
+      color: #fff;
+      min-width: 5em
+    }
+
+    footer {
+      background: var(--bg);
+      border-top: 3px solid var(--ink)
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-block: 22px;
+      color: var(--mute);
+      font-size: 15px
+    }
+
+    @media(max-width:600px) {
+      nav .wrap {
+        padding-block: 6px
+      }
+
+      .links a {
+        font-size: 16px;
+        padding: 8px 8px 8px 18px
+      }
+
+      .links a::before {
+        left: 4px
+      }
+
+      .me {
+        grid-template-columns: 88px minmax(0, 1fr)
+      }
+
+      .me img {
+        width: 88px;
+        max-height: 104px;
+        height: 88px
+      }
+    }
+  </style>
+  <script>/* apply a saved theme before the page paints, so there is no flash */try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t } catch (_) { }</script>
+</head>
+
+<body>
+  <nav aria-label="Main">
+    <div class="wrap">
+      <a class="logo pix" href="#top" aria-label="Sun Sovisal, back to top"><svg class="sp avatar" id="avatar"
+          viewBox="0 0 14 14" aria-hidden="true"></svg>Sovisal</a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+        <button class="theme" id="theme" type="button"><svg class="sp" id="themeIcon" viewBox="0 0 9 9"
+            aria-hidden="true"></svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>Sun Sovisal</h1>
+        <p class="open"><i aria-hidden="true"></i>Open to part-time internships</p>
+        <p class="lead">Computer Science Student, <br> at the Institute of Technology of Cambodia.</p>
+        <div class="btns">
+          <a class="btn main" href="#projects">View projects</a>
+          <a class="btn" href="https://github.com/SunSovisal" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/sovisal-sun-50001230b" target="_blank"
+            rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true"><svg class="sp" id="scene" viewBox="0 0 160 46"
+        preserveAspectRatio="xMidYMax slice"></svg></div>
+    <svg class="sp orb" id="orb" viewBox="0 0 8 8" aria-hidden="true"></svg>
+    <button class="talk" id="talk" type="button" aria-label="Talk to pixel Sovisal"></button>
+    <p class="bubble" id="bubble" role="status"></p>
+    <p class="clock pix" id="clock"></p>
+  </header>
+
+  <main>
+    <section class="band" id="about">
+      <div class="wrap">
+        <h2>About</h2>
+        <div class="about">
+          <div>
+            <div class="me px">
+              <img class="photo" src="assets/sovisal.jpg" alt="Photo of Sun Sovisal" width="120" height="120">
+              <div>
+                <h3>Sun Sovisal</h3>
+                <p>Full-stack and mobile developer</p>
+              </div>
+            </div>
+            <dl>
+              <div>
+                <dt>Study</dt>
+                <dd>Bachelor of Engineering in Computer Science, Institute of Technology of Cambodia. Fourth year.</dd>
+              </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>Phnom Penh, Cambodia</dd>
+              </div>
+              <div>
+                <dt>Leadership</dt>
+                <dd>Event Coordinating Team, ITC Student Association (2025–2026). Led a team of student volunteers
+                  managing crowd movement and safety across the festival grounds.</dd>
+              </div>
+              <div>
+                <dt>Volunteering</dt>
+                <dd>Supporter, Red Cross Youth Club of ITC (Jul 2024 – May 2026).</dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>
+                  <div class="lang" id="langs"></div>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div class="bio">
+            <p>I'm a fourth-year Computer Science student at ITC with experience in full-stack mobile and web
+              development. I'm passionate about machine learning and computer vision, and about bringing them into real
+              products.</p>
+            <div class="skills" id="skills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div class="proj" id="projlist"></div>
+      </div>
+    </section>
+
+    <section class="band" id="certificates">
+      <div class="wrap">
+        <h2>Certificates &amp; awards</h2>
+        <div class="certs" id="certlist"></div>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Get in touch</h2>
+          <p>I'm open to part-time internships in full-stack web or mobile development.</p>
+        </div>
+        <div>
+          <div class="mailrow">
+            <span class="mail" id="mail">sunsovisal012345@gmail.com</span>
+            <button class="icb" id="copy" type="button" aria-label="Copy email address" title="Copy email address"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"
+                  d="M9 9h11v11H9z M5 15H4V4h11v1" />
+              </svg></button>
+            <span class="tip" id="copied" aria-live="polite"></span>
+          </div>
+          <div class="btns">
+            <a class="btn" href="mailto:sunsovisal012345@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"
+                  d="M3 6h18v12H3z M3 6l9 7 9-7" />
+              </svg>Send email</a>
+            <a class="btn" href="https://github.com/SunSovisal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/sovisal-sun-50001230b" target="_blank" rel="noopener"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor"
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>LinkedIn</a>
+            <!-- Telegram: set your username in the href, then remove "hidden" -->
+            <a class="btn" id="tg" href="https://t.me/" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+              </svg>Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© 2026 Sun Sovisal</span><span>sunsovisal.com</span></div>
+  </footer>
+
+  <script>
+    {
+      /* ===== Edit your content here ===== */
+      const projects = [
+        {
+          name: "GoITC", shot: "assets/goitc-splash.jpg", shape: "phone", w: 520, h: 1125, cap: "Splash screen", one: "Event ticketing app for the Institute of Technology of Cambodia", role: "Full-stack mobile developer, team of two",
+          d: "Students find ITC campus events, book or pay for tickets, and check in at the door with a QR code.",
+          stack: ["Flutter", "Laravel", "PostgreSQL", "Firebase", "Bakong KHQR", "Cloudinary"],
+          links: [["Code on GitHub", "https://github.com/SunSovisal/event-ticketing"]]
+        },
+        {
+          name: "Face Attendance", shot: "assets/face-attendance-live.jpg", shape: "wide", w: 1200, h: 656, cap: "Live desk", one: "Office attendance desk with face recognition", role: "Web app with a computer vision backend",
+          d: "Employees check in and out by face through a webcam, with anti-spoofing and automatic late and absence tracking.",
+          stack: ["Vue 3", "FastAPI", "Python", "YOLO"],
+          links: [["Code on GitHub", "https://github.com/SunSovisal/face-attendance"]]
+        },
+        {
+          name: "Khmer Wordle", avail: "Available on the web", shot: "assets/khmer-wordle.jpg", shape: "phone", w: 520, h: 1125, cap: "Gameplay", one: "Daily word-guessing game in Khmer",
+          d: "Guess the Khmer word of the day in six tries.",
+          stack: ["HTML", "JavaScript", "Python"],
+          links: [["Play the game", "https://game.sunsovisal.com/khmer-wordle/"], ["Code on GitHub", "https://github.com/SunSovisal/khmer-wordle"]]
+        }
+      ];
+      const next = { title: "Next stage: Vue + NestJS", text: "Currently building a new web app with Vue and NestJS. It will appear here when it ships." };
+      const certs = [
+        { title: "Machine Learning Specialization", by: "DeepLearning.AI & Stanford Online, via Coursera", date: "Aug 2026", d: "Three courses: Supervised Machine Learning; Advanced Learning Algorithms; Unsupervised Learning, Recommenders and Reinforcement Learning.", url: "https://www.coursera.org/account/accomplishments/specialization/V8G2MQVVRSWM", icon: "medal", rib: ["b", "b"] },
+        { title: "EF SET English Certificate", by: "EF Standard English Test", date: "Aug 2026", d: "70/100, C1 Advanced. Listening, reading and speaking at C2, writing at B2.", url: "https://cert.efset.org/espoHr", icon: "medal", rib: ["c", "y"] },
+        { title: "Cambodia National Cybersecurity Competition 2026", by: "Ministry of Post and Telecommunications", date: "2026", d: "Top 30 in the Cyber Arena with team DF4, earning a certificate of achievement.", url: "https://www.linkedin.com/feed/update/urn:li:activity:7494731499544690688/", link: "View on LinkedIn", icon: "cup" }
+      ];
+      const skills = [
+        ["Mobile", ["Flutter", "Dart", "Firebase"]],
+        ["Backend", ["Laravel", "NestJS"]],
+        ["Frontend", ["Vue 3", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS"]],
+        ["AI & machine learning", ["TensorFlow", "YOLO", "ArcFace", "OpenCV"]],
+        ["Networking", ["Subnetting", "VLANs & trunking", "Router configuration", "SSH device management", "Cisco IOS", "Cisco Packet Tracer"]],
+        ["Tools & more", ["Git", "Docker"]]
+      ];
+      const langs = [["Khmer", "Native", 5], ["English", "C1 Advanced (EF SET)", 4], ["French", "Intermediate", 3]];
+      /* what pixel-you says when clicked in the hero, in order (edit freely) */
+      const quips = ["Hi, I'm Sovisal!", "Studying Computer Science at ITC.", "Top 30 at Cambodia's national cybersecurity competition!", "Open to part-time internships.", "Scroll down to see my projects."];
+      /* one extra line that depends on the time in Phnom Penh */
+      const todQuip = { dawn: "Early start. Coffee first.", day: "Back to the code.", dusk: "Golden hour, still coding.", night: "Late-night commit incoming." };
+      /* ===== Pixel drawing ===== */
+      const pal = { k: "px", s: "skin", e: "px", w: "w", t: "b", j: "n", p: "n", o: "px", m: "c", b: "b", c: "c", y: "y", g: "g", h: "px" };
+      const P = (rows, x0, y0, map = {}) => rows.map((r, y) => { let o = "", x = 0; while (x < r.length) { const ch = r[x]; let n = 1; while (r[x + n] === ch) n++; if (ch !== ".") { const v = map[ch] || pal[ch]; o += `<rect x="${x0 + x}" y="${y0 + y}" width="${n}" height="1" fill="var(--${v})"/>` } x += n } return o }).join("");
+      const R = (x, y, w, h, v, cls) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--${v})"${cls ? ` class="${cls}"` : ""}/>`;
+      let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const dev = ["...hhhhhh...", "..hhhhhhhh..", ".hhhhhhhhhh.", ".hhsssssshh.", ".hsessssesh.", "..ssssssss..", "..sssmmsss..", "...ssssss...", "..jjwttwjj..", ".jjjwttwjjj.", ".jjjwttwjjj.", ".jjjjttjjjj.", ".sjjjjjjjjs.", "..pppppppp..", "..ppp..ppp..", "..ooo..ooo.."];
+      const cloud = [".....cccc.....", "...cccccccc...", ".cccccccccccc.", "cccccccccccccc"];
+      const plant = ["..g.g...", ".gggg.g.", "g.ggggg.", ".ggggg..", "...g....", "...g....", ".cccccc.", ".cccccc.", "..cccc.."];
+      const cup = ["yyyyyyyyyy", "yy.yyyy.yy", "yy.yyyy.yy", ".y.yyyy.y.", "..yyyyyy..", "...yyyy...", "....yy....", "....yy....", "...kkkk...", "..kkkkkk.."];
+      const medal = ["..aa..bb..", "..aa..bb..", "...aabb...", "....kk....", "..yyyyyy..", ".yyyyyyyy.", ".yyykkyyy.", ".yyyykyyy.", ".yyyykyyy.", ".yyykkkyy.", "..yyyyyy.."];
+      const sun = ["..yyyy..", ".yyyyyy.", "yyyyyyyy", "yyyyyyyy", "yyyyyyyy", "yyyyyyyy", ".yyyyyy.", "..yyyy.."];
+      const moon = ["...www..", ".wwww...", ".www....", "www.....", "www.....", ".www....", ".wwww...", "...www.."];
+      const lamp = [".ccc.", "ccccc", "..k..", "..k..", ".kkk."];
+      const $ = id => document.getElementById(id);
+      /* nav avatar: head and shoulders of the hero character */
+      $("avatar").innerHTML = P(dev.slice(0, 13), 1, 1);
+      /* hero scene */
+      const stars = [[6, 3], [22, 20], [40, 8], [47, 22], [64, 4], [90, 6], [96, 19], [116, 17], [122, 22], [138, 16], [150, 7], [154, 24], [30, 26], [80, 9], [-20, 14], [176, 12], [190, 20], [-36, 22]];
+      let sc = `<g class="night">${stars.map(([x, y]) => R(x, y, 1, 1, "y")).join("")}</g>`;
+      [[14, 11, 34], [128, 10, 46], [34, 15, 28], [100, 11, 40]].forEach(([x, y, d]) => sc += `<g class="cloud" style="animation-duration:${d}s">${P(cloud, x, y, { c: "cl" })}</g>`);
+      /* floor runs far past both edges so wide screens never see its end */
+      sc += R(-400, 40, 960, 6, "fl"); for (let x = -400; x < 560; x += 8)sc += R(x, 40, 4, 1, "fl2") + R(x + 4, 42, 4, 1, "fl2");
+      sc += `<g class="night" opacity=".2">${R(49, 9, 38, 26, "b")}</g>`;
+      sc += R(52, 12, 32, 20, "px") + R(54, 14, 28, 15, "scr");
+      const cols = ["b", "c", "y", "w", "b", "w"], lines = []; let ly = 16, lx = 0;
+      for (let i = 0; i < 6; i++) { const ind = [0, 2, 2, 4, 2, 0][i]; const w = 6 + Math.floor(rnd() * 12); sc += R(56 + ind, ly, w, 1, cols[i], "ln"); lines.push([56 + ind + w, ly]); if (i < 5) ly += 2; lx = 56 + ind + w }
+      sc += R(lx + 1, ly - 1, 2, 3, "w", "cur");
+      sc += R(66, 32, 4, 1, "px") + R(46, 33, 52, 2, "wd") + R(48, 35, 2, 5, "wd") + R(94, 35, 2, 5, "wd");
+      sc += P(lamp, 46, 28, { k: "mute" }) + `<g class="night" opacity=".3">${R(47, 30, 3, 1, "y") + R(46, 31, 5, 1, "y") + R(45, 32, 7, 1, "y")}</g>`;
+      sc += R(88, 30, 3, 3, "y") + R(91, 31, 1, 1, "y") + R(89, 28, 1, 1, "mute", "steam") + R(90, 28, 1, 1, "mute", "steam s2");
+      /* pixel-you is drawn last so he walks in front of the plant */
+      sc += P(plant, 116, 31) + `<g id="dev"><g id="legs"></g><g class="bob" id="upper"></g></g>`;
+      const scn = $("scene"), hero = document.querySelector(".hero"), talk = $("talk"), bub = $("bubble");
+      scn.innerHTML = sc;
+      /* walk cycle: legs go stand, right foot up, stand, left foot up; the face looks the way he walks */
+      const legFrames = [["..pppppppp..", "..ppp..ppp..", "..ooo..ooo.."], ["..pppppppp..", "..ppp..ooo..", "..ooo......."], ["..pppppppp..", "..ooo..ppp..", ".......ooo.."]];
+      const faces = { "-1": [".hessssessh.", "..ssmmssss..", 2], "0": [".hsessssesh.", "..sssmmsss..", 3], "1": [".hssesssseh.", "..ssssmmss..", 4] };
+      let devKey = "";
+      const drawDev = (dir, f) => { if (devKey === dir + "/" + f) return; devKey = dir + "/" + f; const [eyes, mouth, ex] = faces[dir], up = dev.slice(0, 13); up[4] = eyes; up[6] = mouth; $("upper").innerHTML = P(up, 100, 24) + R(100 + ex, 28, 1, 1, "skin", "lid") + R(105 + ex, 28, 1, 1, "skin", "lid"); $("legs").innerHTML = P(legFrames[f], 100, 37) };
+      drawDev(0, 0);
+      /* fit the view to the scene's box: always keep x 40-130 and y 10-46 in view, so the monitor is never cropped */
+      let vbRight = 130; /* right edge of the visible scene, where the walk ends */
+      const fit = () => { const r = scn.getBoundingClientRect(); if (!r.width || !r.height) return; const a = r.width / r.height, vh = Math.max(36, 90 / a), vw = vh * a; vbRight = 85 + vw / 2; scn.setAttribute("viewBox", `${85 - vw / 2} ${46 - vh} ${vw} ${vh}`) };
+      fit();
+      /* sky follows the time in Phnom Penh; add ?tod=dawn, day, dusk or night to the URL to preview a phase */
+      const fmtT = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Phnom_Penh", hour: "numeric", minute: "2-digit" }), fmtH = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Phnom_Penh", hour: "2-digit", hourCycle: "h23" }), force = new URLSearchParams(location.search).get("tod");
+      const tick = () => { const d = new Date(), h = +fmtH.format(d); hero.dataset.tod = ["dawn", "day", "dusk", "night"].includes(force) ? force : h >= 5 && h < 7 ? "dawn" : h >= 7 && h < 17 ? "day" : h >= 17 && h < 19 ? "dusk" : "night"; $("clock").textContent = `${fmtT.format(d)} in Phnom Penh` };
+      tick(); setInterval(tick, 30000);
+      $("orb").innerHTML = `<g class="sun">${P(sun, 0, 0)}</g><g class="moon">${P(moon, 1, 0)}</g>`;
+      /* code types itself on the monitor, line by line */
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { const ln = [...scn.querySelectorAll(".ln")], cur = scn.querySelector(".cur"); let n = 0; setInterval(() => { n = n >= ln.length + 6 ? 0 : n + 1; const k = Math.min(n, ln.length), [x, y] = k ? lines[k - 1] : [55, 16]; ln.forEach((l, i) => l.style.visibility = i < k ? "" : "hidden"); cur.setAttribute("x", x + 1); cur.setAttribute("y", y - 1) }, 500) }
+      /* scroll past the hero and pixel-you walks off to the right, like heading to the next level;
+         scroll back up and he walks back. He only moves while you scroll, one pixel at a time. */
+      const devG = $("dev"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let dx = 0, stopT, raf = 0;
+      const walk = () => {
+        if (still) return;
+        const p = Math.min(1, Math.max(0, scrollY / Math.max(1, hero.offsetHeight * 0.7)));
+        const nx = Math.round(p * (vbRight + 1 - 100));
+        if (nx === dx) return;
+        const dir = nx > dx ? 1 : -1; dx = nx;
+        devG.setAttribute("transform", `translate(${dx} 0)`);
+        devG.classList.add("walking");
+        drawDev(dir, [0, 1, 0, 2][Math.floor(dx / 2) % 4]);
+        bub.classList.remove("show");
+        talk.style.visibility = p >= 1 ? "hidden" : "";
+        place();
+        clearTimeout(stopT); stopT = setTimeout(() => { devG.classList.remove("walking"); drawDev(0, 0) }, 180);
+      };
+      addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; walk() }) }, { passive: true });
+      /* a real button sits over pixel-you; clicking it shows the next line in a speech bubble */
+      const place = () => { const h = hero.getBoundingClientRect(), r = $("dev").getBoundingClientRect(), x = r.left - h.left, y = r.top - h.top; Object.assign(talk.style, { left: x + "px", top: y + "px", width: r.width + "px", height: r.height + "px" }); return [x + r.width / 2, y, h.width] };
+      new ResizeObserver(() => { fit(); walk(); place() }).observe(hero);
+      let qi = 0, bt;
+      const say = t => { bub.textContent = t; const [cx, top, hw] = place(), bw = bub.offsetWidth, left = Math.max(8, Math.min(cx - bw / 2, hw - bw - 8)); bub.style.left = left + "px"; bub.style.top = top - bub.offsetHeight - 16 + "px"; bub.style.setProperty("--tx", cx - left + "px"); bub.classList.add("show"); clearTimeout(bt); bt = setTimeout(() => { bub.classList.remove("show"); bt = setTimeout(() => bub.textContent = "", 200) }, 3500) };
+      talk.addEventListener("click", () => { const pool = [...quips, todQuip[hero.dataset.tod]]; say(pool[qi++ % pool.length]) });
+      setTimeout(() => { if (!dx) say("Hi! Click me to chat.") }, 1500);
+      /* project art: real screenshots in assets/ */
+      const chips = a => `<ul class="chips">${a.map(s => `<li>${s}</li>`).join("")}</ul>`;
+      $("projlist").innerHTML = projects.map((p, i) => `<article class="stage px${i % 2 ? " flip" : ""}">
+  <figure class="art" style="margin:0"><img class="shot ${p.shape}" src="${p.shot}" width="${p.w}" height="${p.h}" alt="${p.name} ${p.cap.toLowerCase()}"><figcaption>${p.cap}</figcaption></figure>
+  <div class="txt"><span class="tag">Stage ${i + 1}</span>${p.avail ? `<span class="avail"><i aria-hidden="true"></i>${p.avail}</span>` : ""}<h3>${p.name}</h3><p class="one">${p.one}</p><p class="d">${p.d}</p>${chips(p.stack)}
+  <div class="btns">${p.links.map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>
+</article>`).join("") + `<div class="next px"><svg class="sp" viewBox="0 0 14 14" aria-hidden="true">${R(1, 1, 12, 12, "px") + R(2, 2, 10, 10, "y") + R(5, 4, 4, 1, "px") + R(8, 5, 1, 2, "px") + R(6, 7, 2, 1, "px") + R(6, 8, 1, 1, "px") + R(6, 10, 1, 1, "px")}</svg><div><h3>${next.title}</h3><p>${next.text}</p></div></div>`;
+      $("certlist").innerHTML = certs.map(c => `<article class="cert px"><svg class="sp" viewBox="0 0 10 11" aria-hidden="true">${c.icon === "cup" ? P(cup, 0, 0) : P(medal, 0, 0, { a: c.rib[0], b: c.rib[1] })}</svg>
+  <div><h3>${c.title}</h3><p class="by">${c.by}<br><span class="dt">${c.date}</span></p><p class="cd">${c.d}</p>${c.url ? `<a href="${c.url}" target="_blank" rel="noopener">${c.link || "Verify"} ▶</a>` : ""}</div></article>`).join("");
+      $("skills").innerHTML = skills.map(([g, a]) => `<div><h3>${g}</h3>${chips(a)}</div>`).join("");
+      $("langs").innerHTML = langs.map(([n, l, v]) => `<span>${n}</span><div><div class="bar" role="img" aria-label="${n}: ${l}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= v ? "f" : ""}"></i>`).join("")}</div><small>${l}</small></div>`).join("");
+      /* copy email */
+      $("copy").addEventListener("click", async () => { const t = $("copied"); try { await navigator.clipboard.writeText($("mail").textContent.trim()); t.textContent = "Copied!" } catch (_) { t.textContent = "Select the address to copy" } clearTimeout(window._ct); window._ct = setTimeout(() => t.textContent = "", 2000) });
+      /* light/dark toggle: follows the device until the visitor picks one, then remembers it */
+      const sunRays = ["....y....", ".y.....y.", "...yyy...", "..yyyyy..", "y.yyyyy.y", "..yyyyy..", "...yyy...", ".y.....y.", "....y...."];
+      const osDark = matchMedia("(prefers-color-scheme: dark)"), root = document.documentElement, themeBtn = $("theme");
+      const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : osDark.matches;
+      const drawTheme = () => { const d = isDark(); $("themeIcon").innerHTML = d ? P(sunRays, 0, 0) : P(moon, 2, 0, { w: "ink" }); themeBtn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); themeBtn.title = themeBtn.getAttribute("aria-label") };
+      themeBtn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem("theme", t) } catch (_) { } drawTheme() });
+      osDark.addEventListener("change", drawTheme);
+      drawTheme();
+      /* active section in nav */
+      const navLinks = [...document.querySelectorAll(".links a")];
+      const secObs = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)) }) }, { rootMargin: "-45% 0px -50% 0px" });
+      ["about", "projects", "certificates", "contact"].forEach(id => secObs.observe($(id)));
+    }
+  </script>
+  <!-- Motion (motion.dev): scroll-in animations. Delete this whole <script> to remove them.
+       If the CDN can't be reached, this never runs, nothing is hidden, and the page just doesn't animate. -->
+  <script type="module">
+    import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@15/+esm";
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      /* stepped easing: moves in n hard jumps, like sprite frames, instead of gliding */
+      const steps = n => t => Math.floor(t * n) / n;
+      const $$ = s => [...document.querySelectorAll(s)];
+      /* only animate what starts below the fold; anything already on screen stays put */
+      const below = el => el.getBoundingClientRect().top > innerHeight;
+      /* when `trigger` scrolls a quarter into view, play `targets` in from the `from` keyframes, once.
+         Movement is stepped for the pixel look, but the fade is smooth: `inherit: true` keeps the shared
+         settings (including each element's stagger delay) and only swaps opacity's easing and length. */
+      const smoothFade = { inherit: true, ease: "easeOut", duration: .4 };
+      const reveal = (trigger, targets, from, opts = {}) => {
+        if (!trigger || !below(trigger)) return;
+        targets.forEach(t => { t.style.opacity = 0 });
+        inView(trigger, () => { animate(targets, { opacity: [0, 1], ...from }, { duration: .45, ease: steps(5), opacity: smoothFade, ...opts }) }, { amount: .25 });
+      };
+      /* section titles slide in from the left */
+      $$("h2").forEach(h => reveal(h, [h], { x: [-32, 0] }));
+      /* the About card pops in */
+      $$(".me").forEach(el => reveal(el, [el], { scale: [.9, 1] }));
+      /* project stages load in from alternating sides, like levels */
+      $$(".stage").forEach(el => reveal(el, [el], { x: [el.classList.contains("flip") ? 64 : -64, 0] }, { duration: .5, ease: steps(6) }));
+      $$(".next").forEach(el => reveal(el, [el], { y: [24, 0] }));
+      /* certificates unlock one after another, like achievements, and their medals hop */
+      const certs = document.getElementById("certlist");
+      if (certs && below(certs)) inView(certs, () => { animate($$(".cert svg"), { y: [0, -8, 0] }, { duration: .5, ease: steps(4), delay: stagger(.15, { startDelay: .35 }) }) }, { amount: .25 });
+      reveal(certs, $$(".cert"), { scale: [.7, 1.06, 1] }, { delay: stagger(.15) });
+      /* skill chips pop in one by one */
+      reveal(document.getElementById("skills"), $$("#skills li"), { scale: [.6, 1] }, { duration: .25, ease: steps(3), delay: stagger(.025) });
+      /* language bars fill pip by pip: each pip switches on at once, so here opacity stays stepped */
+      reveal(document.getElementById("langs"), $$("#langs .bar i.f"), {}, { duration: .1, ease: steps(1), delay: stagger(.07), opacity: { inherit: true } });
+    }
+  </script>
+</body>
+
+</html>
