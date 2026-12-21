@@ -120,7 +120,7 @@
     nav .wrap {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 12px;
       min-height: 64px;
       flex-wrap: wrap
@@ -154,7 +154,74 @@
     .links {
       display: flex;
       gap: 4px;
-      flex-wrap: wrap
+      flex-wrap: wrap;
+      margin-left: auto
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none
+    }
+
+    .tools .menu-btn,
+    .menu-btn .cross,
+    .menu-btn[aria-expanded=true] .bars {
+      display: none
+    }
+
+    .menu-btn[aria-expanded=true] .cross {
+      display: inline
+    }
+
+    .menu-btn svg rect {
+      fill: currentColor
+    }
+
+    @media(max-width:760px) {
+      .tools {
+        margin-left: auto
+      }
+
+      .tools .menu-btn {
+        display: inline-flex;
+        margin-left: 0
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px max(5vw, 16px) 16px;
+        background: var(--bg);
+        border-bottom: 3px solid var(--ink);
+        box-shadow: 0 8px 0 0 color-mix(in srgb, var(--ink) 12%, transparent)
+      }
+
+      nav.open .links {
+        display: flex
+      }
+
+      .links a {
+        font-size: 20px;
+        min-height: 52px;
+        padding-left: 26px;
+        border-bottom: 2px dashed var(--line)
+      }
+
+      .links a:last-child {
+        border-bottom: 0
+      }
+
+      .links a::before {
+        left: 6px
+      }
     }
 
     .links a {
@@ -1035,15 +1102,6 @@
         padding-block: 6px
       }
 
-      .links a {
-        font-size: 16px;
-        padding: 8px 8px 8px 18px
-      }
-
-      .links a::before {
-        left: 4px
-      }
-
       .me {
         grid-template-columns: 88px minmax(0, 1fr)
       }
@@ -1063,13 +1121,20 @@
     <div class="wrap">
       <a class="logo pix" href="#top" aria-label="Sun Sovisal, back to top"><svg class="sp avatar" id="avatar"
           viewBox="0 0 14 14" aria-hidden="true"></svg>Sovisal</a>
-      <div class="links">
+      <div class="links" id="menu">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#certificates">Certificates</a>
         <a href="#contact">Contact</a>
+      </div>
+      <div class="tools">
         <button class="theme" id="theme" type="button"><svg class="sp" id="themeIcon" viewBox="0 0 9 9"
             aria-hidden="true"></svg></button>
+        <button class="theme menu-btn" id="menuBtn" type="button" aria-controls="menu" aria-expanded="false"
+          aria-label="Open menu"><svg class="sp" viewBox="0 0 9 9" aria-hidden="true">
+            <g class="bars"><rect x="1" y="1" width="7" height="1" /><rect x="1" y="4" width="7" height="1" /><rect x="1" y="7" width="7" height="1" /></g>
+            <g class="cross"><rect x="1" y="1" width="1" height="1" /><rect x="2" y="2" width="1" height="1" /><rect x="3" y="3" width="1" height="1" /><rect x="4" y="4" width="1" height="1" /><rect x="5" y="5" width="1" height="1" /><rect x="6" y="6" width="1" height="1" /><rect x="7" y="7" width="1" height="1" /><rect x="7" y="1" width="1" height="1" /><rect x="6" y="2" width="1" height="1" /><rect x="5" y="3" width="1" height="1" /><rect x="3" y="5" width="1" height="1" /><rect x="2" y="6" width="1" height="1" /><rect x="1" y="7" width="1" height="1" /></g>
+          </svg></button>
       </div>
     </div>
   </nav>
@@ -1346,6 +1411,12 @@
       themeBtn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem("theme", t) } catch (_) { } drawTheme() });
       osDark.addEventListener("change", drawTheme);
       drawTheme();
+      const nav = document.querySelector("nav"), menuBtn = $("menuBtn");
+      const setMenu = open => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu") };
+      menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+      $("menu").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false) });
+      document.addEventListener("click", e => { if (!nav.contains(e.target)) setMenu(false) });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus() } });
       /* active section in nav */
       const navLinks = [...document.querySelectorAll(".links a")];
       const secObs = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)) }) }, { rootMargin: "-45% 0px -50% 0px" });
